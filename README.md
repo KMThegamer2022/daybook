@@ -23,9 +23,13 @@ This personal development build is configured for **Nova Hreod Academy**. Other 
 
 Android uses native views and Android back navigation, file selection and notification controls. iPhone uses SwiftUI. Both use an on-device WebView session with Arbor. The unofficial page integration may need updates when Arbor changes its site.
 
-## iPhone
+## Download for iPhone
 
-The [iPhone source](ios/) can be built and signed in Xcode with your own Apple development team. An APK only works on Android; there is no directly installable iPhone release in this repository.
+**[Download Daybook-iOS-unsigned.ipa](https://github.com/KMThegamer2022/daybook/releases/latest/download/Daybook-iOS-unsigned.ipa)** — iOS 17 or later.
+
+The IPA is **unsigned** and must be signed for the recipient's own device before it can be installed. It cannot be installed just by tapping its GitHub download link. For example, [AltStore Classic](https://faq.altstore.io/altstore-classic/your-altstore) supports importing IPA files and signing them using the recipient's Apple account; follow its official setup instructions. AltStore Classic is distinct from AltStore PAL.
+
+The IPA contains no provisioning profile, signing certificate, registered device IDs or school session. It is not an App Store or TestFlight release. The [iPhone source](ios/) is also available for building/signing directly in Xcode with your own development team. It uses the same school configuration as Android.
 
 ## Source and building
 

@@ -2,7 +2,11 @@
 
 A native SwiftUI app for iOS 17 or later. Today, Week, Homework and Settings are native screens. Arbor login and original assignments use Apple's WKWebView. There is no custom server, analytics or stored password field.
 
-## Put it on your iPhone
+## IPA download
+
+An [unsigned iPhone IPA](https://github.com/KMThegamer2022/daybook/releases/latest/download/Daybook-iOS-unsigned.ipa) is available in GitHub Releases. It requires signing for your own device, for example through [AltStore Classic](https://faq.altstore.io/altstore-classic/your-altstore). Downloading alone does not install it. No personal provisioning profile or signed-in session is included.
+
+## Build and put it on your iPhone
 
 1. Open **ArborCompanion.xcodeproj** in Xcode on your Mac.
 2. Connect and unlock your iPhone. Select **ArborCompanion** as the scheme and your iPhone as the run destination. Install any iOS platform/device support components Xcode requests.
