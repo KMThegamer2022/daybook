@@ -1,0 +1,3 @@
+plugins { id 'com.android.application' version '8.13.0' apply false }
+
+if (System.getenv('DAYBOOK_BUILD_DIR')) { allprojects { layout.buildDirectory = file(System.getenv('DAYBOOK_BUILD_DIR') + '/' + project.name) } }

@@ -1,0 +1,1 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"><instrumentation android:name="app.personal.daybook.DeviceChecks" android:targetPackage="app.personal.daybook" android:label="Daybook development checks"/></manifest>

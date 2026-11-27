@@ -1,0 +1,1 @@
+{"name":"daybook-android-reader-checks","private":true,"scripts":{"test":"node portal-reader.test.cjs"},"devDependencies":{"jsdom":"26.1.0"}}
