@@ -126,7 +126,7 @@ enum PortalError: LocalizedError {
                 guard currentEpoch == epoch else { throw PortalError.cancelled }
                 return result
             }
-            try await Task.sleep(for: .milliseconds(350))
+            try await Task.sleep(for: .milliseconds(200))
         }
     }
     func verifyAccount(_ identity: String) async throws {
@@ -157,7 +157,7 @@ enum PortalError: LocalizedError {
                 }
                 if !submitted || detail.submitted { return detail }
             }
-            try await Task.sleep(for: .milliseconds(350))
+            try await Task.sleep(for: .milliseconds(150))
         }
         throw PortalError.message(submitted ? "Arbor has not confirmed the submission. Refresh its status before trying again." : "The assignment details did not load.")
     }
@@ -224,7 +224,7 @@ enum PortalError: LocalizedError {
                 if envelope.kind == kind { return envelope }
                 lastError = envelope.error ?? lastError
             }
-            try await Task.sleep(for: .milliseconds(450))
+            try await Task.sleep(for: .milliseconds(100))
         }
         throw PortalError.message(lastError)
     }
@@ -237,9 +237,13 @@ enum PortalError: LocalizedError {
         }
         return try JSONDecoder().decode(PortalEnvelope.self, from: data)
     }
-    func calendar(_ path: String, week: String) async throws -> PortalEnvelope {
+    func calendar(_ path: String, week: String, continuing: Bool = false) async throws -> PortalEnvelope {
         let currentEpoch = epoch
-        var result = try await page(path, kind: "calendar")
+        // Within one sync, start from the calendar already on screen instead of
+        // reloading it and walking back from today.
+        var result: PortalEnvelope
+        if continuing, let current = try? await read("calendar"), current.kind == "calendar" { result = current }
+        else { result = try await page(path, kind: "calendar") }
         var accumulator = CalendarAccumulator(monday: week)
         var aligned = false
         // A phone can expose only Day mode. Read five explicitly dated pages;
@@ -278,14 +282,14 @@ enum PortalError: LocalizedError {
             var changed: PortalEnvelope?
             while Date() < deadline {
                 try Task.checkCancellation()
-                try await Task.sleep(for: .milliseconds(450))
+                try await Task.sleep(for: .milliseconds(150))
                 let next = try await read("calendar")
                 try Task.checkCancellation()
                 guard epoch == currentEpoch else { throw PortalError.cancelled }
                 if next.kind == "login" { throw PortalError.login }
                 if next.kind == "calendar", next.days?.first != first,
                    Set(next.lessons?.map(\.id) ?? []).isDisjoint(with: Set(result.lessons?.map(\.id) ?? [])) {
-                    try await Task.sleep(for: .milliseconds(650))
+                    try await Task.sleep(for: .milliseconds(300))
                     let stable = try await read("calendar")
                     try Task.checkCancellation()
                     guard epoch == currentEpoch else { throw PortalError.cancelled }
