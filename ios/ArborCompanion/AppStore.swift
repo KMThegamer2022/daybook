@@ -203,8 +203,12 @@ import BackgroundTasks
             if !background {
             do {
                 activity = "Reading homework…"
-                let index = try await connection.page("/?/students/home-ui/assignments", kind: "routes")
-                guard let routes = index.routes else { throw PortalError.message("Homework links are missing.") }
+                // The dashboard usually already links all three lists; skip the index page then.
+                var routes = account.routes
+                if !["due", "overdue", "submitted"].allSatisfy({ routes?[$0] != nil }) {
+                    routes = try await connection.page("/?/students/home-ui/assignments", kind: "routes").routes
+                }
+                guard let routes else { throw PortalError.message("Homework links are missing.") }
                 var items: [String: Homework] = [:]
                 for key in ["due", "overdue", "submitted"] {
                     guard let path = routes[key] else { throw PortalError.message("A homework list is unavailable.") }
@@ -230,10 +234,10 @@ import BackgroundTasks
             targets.append(nextWeek)
             let selected = SchoolDates.weekKey(date)
             if !targets.contains(selected) { targets.append(selected) }
-            for target in targets {
+            for (n, target) in targets.enumerated() {
                 activity = "Reading week of \(SchoolDates.label(SchoolDates.parseDay(target)!, "d MMM"))…"
                 do {
-                    let calendar = try await connection.calendar(calendarPath, week: target)
+                    let calendar = try await connection.calendar(calendarPath, week: target, continuing: n > 0)
                     guard let days = calendar.days, let events = calendar.lessons else { throw PortalError.message("Calendar data is incomplete.") }
                     let mapped = events.map { item -> Lesson in
                         var item = item
